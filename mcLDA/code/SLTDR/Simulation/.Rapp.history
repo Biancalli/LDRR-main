@@ -1,0 +1,1069 @@
+BayesSAE(Y~X,Di=Di)
+BayesSAE(Y~X,Di=Di,logit.trans=FALSE,chains=2)
+aaa <- BayesSAE(Y~X,Di=Di,logit.trans=FALSE,chains=2)
+aaa
+aaa <- BayesSAE(Y~X,data =dat,Di=Di,logit.trans=FALSE,chains=2)
+dat <- data.frame(Y=Y,X=X)#
+aaa <- BayesSAE(Y~X,data =dat,Di=Di,logit.trans=FALSE,chains=2)
+aaa
+str(aaa)
+extract(aaa)
+install.packages("roxygen2")
+rm(list=ls())#
+#
+respath = '/Users/heecheolchung/Dropbox/MATLAB/TraceRatio19/RealData/_realResult/'#
+Rmeths = c( 'Gnv_V_','Glm_V_','Wit_V_')#
+#
+sparsity <- function(V){#
+	sps <- sum( rowSums( abs(V) ) != 0 )#
+	return(sps)#
+}#
+#
+ndata <- 6#
+nrep	 <- 50#
+nmeth <- length( Rmeths )#
+sps	  <- rep( list( matrix(0,nrep,ndata)) , nmeth)#
+for( imeth in 1:nmeth){#
+	for( irep in 1:nrep ){#
+	load( paste(respath,Rmeths[imeth],irep,'.RData',sep="") )#
+	sps[[imeth]][irep,] = unlist( lapply(V, sparsity) )#
+	}#
+	dims<-unlist( lapply(V, function(x) dim(x)[1]) )#
+}#
+#
+sps[[2]]#
+#
+avgSps <- matrix( unlist( lapply( sps, function(x) apply(x,2,mean) ) ), nmeth, ndata, byrow=TRUE )#
+avgSps <- t(avgSps)#
+write.csv( avgSps, file=paste(respath,"spsR.csv",sep="") )
+avgSps
+rm(list=ls())#
+#
+respath = '/Users/heecheolchung/Dropbox/MATLAB/TraceRatio19/RealData/_realResult/'#
+Rmeths = c( 'Gnv_V_','Glm_V_','Wit_V_')#
+#
+sparsity <- function(V){#
+	sps <- sum( rowSums( abs(V) ) != 0 )#
+	return(sps)#
+}#
+#
+ndata <- 6#
+nrep	 <- 50#
+nmeth <- length( Rmeths )#
+sps	  <- rep( list( matrix(0,nrep,ndata)) , nmeth)#
+for( imeth in 1:nmeth){#
+	for( irep in 1:nrep ){#
+	load( paste(respath,Rmeths[imeth],irep,'.RData',sep="") )#
+	sps[[imeth]][irep,] = unlist( lapply(V, sparsity) )#
+	}#
+	dims<-unlist( lapply(V, function(x) dim(x)[1]) )#
+}#
+#
+sps[[2]]
+rm(list=ls())#
+#
+respath = '/Users/heecheolchung/Dropbox/MATLAB/TraceRatio19/RealData/_realResult/'#
+Rmeths = c( 'Gnv_V_','Glm_V_','Wit_V_')#
+#
+sparsity <- function(V){#
+	sps <- sum( rowSums( abs(V) ) != 0 )#
+	return(sps)#
+}#
+#
+ndata <- 6#
+nrep	 <- 50#
+nmeth <- length( Rmeths )#
+sps	  <- rep( list( matrix(0,nrep,ndata)) , nmeth)
+paste(respath,Rmeths[imeth],irep,'.RData',sep="")
+imeth=1
+irep=1
+paste(respath,Rmeths[imeth],irep,'.RData',sep="")
+load( paste(respath,Rmeths[imeth],irep,'.RData',sep="") )
+sps[[imeth]][irep,] = unlist( lapply(V, sparsity) )
+V
+parsity
+sparsity
+lapply(V, sparsity)
+unlist( lapply(V, sparsity) )
+ndata <- 9#
+nrep	 <- 50#
+nmeth <- length( Rmeths )#
+sps	  <- rep( list( matrix(0,nrep,ndata)) , nmeth)#
+for( imeth in 1:nmeth){#
+	for( irep in 1:nrep ){#
+	load( paste(respath,Rmeths[imeth],irep,'.RData',sep="") )#
+	sps[[imeth]][irep,] = unlist( lapply(V, sparsity) )#
+	}#
+	dims<-unlist( lapply(V, function(x) dim(x)[1]) )#
+}
+sps[[2]]
+sps[[2]]#
+#
+avgSps <- matrix( unlist( lapply( sps, function(x) apply(x,2,mean) ) ), nmeth, ndata, byrow=TRUE )#
+avgSps <- t(avgSps)
+avgSps
+sps
+avgSps <- matrix( unlist( lapply( sps, function(x) apply(x,2,mean) ) ), nmeth, ndata, byrow=TRUE )#
+avgSps <- t(avgSps)
+write.csv( avgSps, file=paste(respath,"spsR.csv",sep="") )
+sps
+seSps <- matrix( unlist( lapply( sps, function(x) apply(x,2,sd) ) ), nmeth, ndata, byrow=TRUE )
+seSps
+t(seSps)
+t(seSps)/sqrt(nrep)
+seSps <- matrix( unlist( lapply( sps, function(x) apply(x,2,sd) ) ), nmeth, ndata, byrow=TRUE )#
+seSps <- t(seSps)#
+write.csv( seSps, file=paste(respath,"spsseR.csv",sep="") )
+?glmnet
+libarary(glmnet)
+library(glmnet)
+?glmnet
+library(penalizedLDA)
+PenalizedLDA
+?#
+    PenalizedLDA
+39/40
+2/3
+38/40
+(40-1/3-1/3-1/3-1-1-1/3)
+(40-1/3-1/3-1/3-1-1-1/3)/40
+aa = function(x){#
+	cos(x)*sin + sin(2*x)#
+}
+x = seq(0,20,l=1000)
+plot(x,aa(x))
+aa = function(x){#
+	cos(x)*sin + sin(2*x)#
+}#
+#
+x = seq(0,20,l=1000)#
+#
+plot(x,aa(x))
+aa = function(x){#
+	cos(x)*sin + sin(2*x)#
+}#
+#
+x = seq(0,20,l=1000)
+x
+aa(x)
+aa = function(x){#
+	cos(x)*sin(-x) + sin(2*x)#
+}#
+#
+x = seq(0,20,l=1000)#
+#
+plot(x,aa(x) )
+aa = function(x){#
+	cos(x)*log(2*x) + sin(2*x)#
+}#
+#
+x = seq(1-4,20,l=1000)#
+#
+plot(x,aa(x) )
+aa = function(x){#
+	cos(x)*log(2*x) + sin(.5*x)#
+}#
+#
+x = seq(1-4,20,l=1000)#
+#
+plot(x,aa(x) )
+aa = function(x){#
+	cos(x)*log(2*x) + sin(.5*x)/10#
+}#
+#
+x = seq(1-4,20,l=1000)#
+#
+plot(x,aa(x) )
+aa = function(x){#
+	cos(x)*log(2*x)/10 + sin(.5*x)#
+}#
+#
+x = seq(1-4,20,l=1000)#
+#
+plot(x,aa(x) )
+aa = function(x){#
+	cos(x)*log(2*x)/5 + sin(.5*x)#
+}#
+#
+x = seq(1-4,20,l=1000)#
+#
+plot(x,aa(x) )
+aa = function(x){#
+	cos(x)*log(2*x)/5 + exp( sin(.5*x) )#
+}#
+#
+x = seq(1-4,20,l=1000)
+aa = function(x){#
+	cos(x)*log(2*x)/5 + exp( abs(sin(.5*x)) )#
+}#
+#
+x = seq(1-4,20,l=1000)#
+#
+plot(x,aa(x) )
+aa = function(x){#
+	cos(x)*log(2*x)/5 + exp( abs(sin(.5*x)) )#
+}#
+#
+x = seq(4,30,l=1000)#
+#
+plot(x,aa(x) )
+aa = function(x){#
+	cos(x/2)*log(2*x)/5 + exp( abs(sin(.5*x)) )#
+}#
+#
+x = seq(4,20,l=1000)#
+#
+plot(x,aa(x) )
+plot(x,aa(x),tyle="l')
+plot(x,aa(x),tyle="l")
+plot(x,aa(x),type="l")
+plot(x,aa(x)+rnorm(1000,0,1),type="l")
+plot(x,aa(x)+rnorm(1000,0,0.1),type="l")
+plot(x,aa(x+rnorm(1000,0,0.1)),type="l")
+library(mvtnorm)
+S = matrix(c(2,1,1,1),2,2)
+S
+rmvnorm(10,mu,S)
+mu=c(0,0)#
+S = matrix(c(2,1,1,1),2,2)#
+rmvnorm(10,mu,S)
+dat <- rmvnorm(1e+4,mu,S)
+dat <- rmvnorm(1e+6,mu,S)
+hist( dat[,1]/dat[,2], 100 )
+hist( dat[,1]/dat[,2], 1000 )
+hist( dat[,1]/dat[,2], 10 )
+hist( dat[,1]/dat[,2] )
+hist( dat[,1]/dat[,2],30 )
+dat <- rmvnorm(1e+3,mu,S)
+hist( dat[,1]/dat[,2],30 )
+hist( dat[,1]/dat[,2],50 )
+dat[,1]/dat[,2]
+median(dat[,1]/dat[,2] )
+dat <- rmvnorm(1e+6,mu,S)#
+hist( dat[,1]/dat[,2],50 )#
+median(dat[,1]/dat[,2] )
+sd(dat[,1]/dat[,2] )
+det(S)
+aa = function(x){#
+	cos(x/2)*log(2*x)/5 + exp( abs(sin(.5*x)) + rnorm() )#
+}#
+#
+x = seq(4,20,l=1000)#
+#
+plot(x,aa(x),type="l")
+aa = function(x){#
+	cos(x/2)*log(2*x)/5 + exp( abs(sin(.5*x)) + rnorm() )#
+}#
+#
+x = seq(4,20,l=1000)
+plot(x,aa(x),type="l")
+x^0
+aa = function(x){#
+	cos(x/2)*log(2*x)/5 + exp( abs(sin(.5*x)) + rnorm(length(x),0,x^0) )#
+}
+x = seq(4,20,l=1000)
+plot(x,aa(x),type="l")
+aa = function(x){#
+	cos(x/2)*log(2*x)/5 + exp( abs(sin(.5*x)) + rnorm(length(x),0,0.1*x^0) )#
+}#
+#
+x = seq(4,20,l=1000)
+plot(x,aa(x),type="l")
+aa = function(x){#
+	cos(x/2)*log(2*x)/5 + exp( abs(sin(.5*x)) + rnorm(length(x),0,0.1*x^0) )#
+}#
+#
+x = seq(4,10,l=1000)#
+#
+plot(x,aa(x),type="l")
+aa = function(x){#
+	cos(x/2)*log(2*x)/5 + exp( abs(sin(.5*x)) + rnorm(length(x),0,0.1*x^0) )#
+}#
+#
+x = seq(4,15,l=1000)#
+#
+plot(x,aa(x),type="l")
+aa = function(x){#
+	cos(x/2)*log(2*x)/5 + exp( abs(sin(.5*x)) + rnorm(length(x),0,0.1*x^0) )#
+}#
+#
+x = seq(4,14,l=1000)#
+#
+plot(x,aa(x),type="l")
+abs(rnorm(2,0,0.5))
+coef <- abs(rnorm(2,0,0.5))
+aa = function(x){#
+	coef <- abs(rnorm(2,0,0.5))#
+	coef[1]*cos(x/2)*log(2*x)/5 + coef[2]*exp( abs(sin(.5*x))#
+}#
+#
+x = seq(4,14,l=1000)
+aa = function(x){#
+	coef <- abs(rnorm(2,0,0.5))#
+	coef[1]*cos(x/2)*log(2*x)/5 + coef[2]*exp( abs(sin(.5*x))#
+}
+abs(rnorm(2,0,0.5))
+coef[1]*cos(x/2)*log(2*x)/5 + coef[2]*exp( abs(sin(.5*x))
+coef[1]*cos(x/2)*log(2*x)/5 + coef[2]*exp( abs(sin(.5*x)) )
+aa = function(x){#
+	coef <- abs(rnorm(2,0,0.5))#
+	coef[1]*cos(x/2)*log(2*x)/5 + coef[2]*exp( abs(sin(.5*x)) )#
+}#
+#
+x = seq(4,14,l=1000)
+plot(x,aa(x),type="l")
+aa = function(x){#
+	coef <- abs(rnorm(2,0,0.2))#
+	coef[1]*cos(x/2)*log(2*x)/5 + coef[2]*exp( abs(sin(.5*x)) )#
+}#
+#
+x = seq(4,14,l=1000)
+plot(x,aa(x),type="l")
+dat = matrix(0,100,1000)
+x = seq(4,14,l=1000)
+plot(x,aa(x),type="l")#
+for( ii in 1:100){#
+dat[ii,] = aa(x)#
+}
+matplot(dat)
+matplot(t(dat))
+matplot(t(dat),type="l")
+plot( dat[1,])
+for( ii in 1:100){#
+lines(dat[ii,],col=ii)#
+}
+lines(dat[ii,],col=ii, ylim=c(-1,1))
+for( ii in 1:100){#
+lines(dat[ii,],col=ii, ylim=c(-1,1))#
+}
+plot( dat[1,],type="l")#
+#
+for( ii in 1:100){#
+lines(dat[ii,],col=ii, ylim=c(-1,1))#
+}
+plot( dat[1,],type="l", ylim=c(-1,1))#
+#
+for( ii in 1:100){#
+lines(dat[ii,],col=ii)#
+}
+plot( dat[1,],type="l", ylim=c(-1,2))#
+#
+for( ii in 1:100){#
+lines(dat[ii,],col=ii)#
+}
+aa = function(x){#
+	coef <- abs(rnorm(2,0,0.1))#
+	coef[1]*cos(x/2)*log(2*x)/5 + coef[2]*exp( abs(sin(.5*x)) )#
+}#
+dat = matrix(0,100,1000)#
+x = seq(4,14,l=1000)#
+#
+plot(x,aa(x),type="l")#
+for( ii in 1:100){#
+dat[ii,] = aa(x)#
+}#
+plot( dat[1,],type="l", ylim=c(-1,2))#
+#
+for( ii in 1:100){#
+lines(dat[ii,],col=ii)#
+}
+n    = 100
+aa = function(x){#
+	coef <- abs(rnorm(2,0,0.1))#
+	coef[1]*cos(x/2)*log(2*x)/5#
+}#
+#
+n    = 100#
+dat = matrix(0,n,1000)#
+x = seq(4,14,l=1000)
+plot(x,aa(x),type="l")#
+for( ii in 1:n){#
+dat[ii,] = aa(x)#
+}
+plot( dat[1,],type="l", ylim=c(-1,2))
+for( ii in 1:n){#
+lines(dat[ii,],col=ii)#
+}
+plot( dat[1,],type="l", ylim=c(-1,0.5))#
+#
+for( ii in 1:n){#
+lines(dat[ii,],col=ii)#
+}
+plot( dat[1,],type="l", ylim=c(-0.5,0.5))#
+#
+for( ii in 1:n){#
+lines(dat[ii,],col=ii)#
+}
+tmp = svd( rnorm(n^2,0,1) )
+R = tmp$u %*% t(tmp$u)
+rdat = R%*%dat
+dim(dat)
+dim(R)
+tmp = svd( rnorm(n^2,0,1),n,n )
+R = tmp$u %*% t(tmp$u)
+rdat = R%*%dat
+dim(R)
+matrix(rnorm(n^2,0,1),n,n)
+tmp = svd( matrix(rnorm(n^2,0,1),n,n) )#
+R = tmp$u %*% t(tmp$u)
+rdat = R%*%dat
+plot( rdat[1,],type="l", ylim=c(-0.5,0.5))#
+#
+for( ii in 1:n){#
+lines(rdat[ii,],col=ii)#
+}
+R
+matrix(rnorm(n^2,0,1),n,n)
+rnorm(n^2,0,1)
+matrix(rnorm(n^2,0,1),n,n)
+tmp = svd( matrix(rnorm(n^2,0,1),n,n) )
+R = tmp$u %*% t(tmp$v)
+rdat = R%*%dat
+plot( rdat[1,],type="l", ylim=c(-0.5,0.5))#
+#
+for( ii in 1:n){#
+lines(rdat[ii,],col=ii)#
+}
+par(mfrow=c(1,2))#
+plot( dat[1,],type="l", ylim=c(-0.5,0.5))#
+#
+for( ii in 1:n){#
+lines(dat[ii,],col=ii)#
+}#
+tmp = svd( matrix(rnorm(n^2,0,1),n,n) )#
+R = tmp$u %*% t(tmp$v)#
+#
+rdat = R%*%dat#
+#
+plot( rdat[1,],type="l", ylim=c(-0.5,0.5))#
+#
+for( ii in 1:n){#
+lines(rdat[ii,],col=ii)#
+}
+abs(rnorm(2,0,0.1))
+aa = function(x){#
+	coef <- 0.5*abs(rnorm(2,0,0.1))#
+	coef[1]*cos(x/2)*log(2*x)/5#
+}#
+#
+n    = 100#
+dat = matrix(0,n,1000)#
+x = seq(4,14,l=1000)#
+#
+plot(x,aa(x),type="l")#
+for( ii in 1:n){#
+dat[ii,] = aa(x)#
+}
+par(mfrow=c(1,2))#
+plot( dat[1,],type="l", ylim=c(-0.5,0.5))#
+#
+for( ii in 1:n){#
+lines(dat[ii,],col=ii)#
+}
+aa = function(x){#
+	coef <- abs(rnorm(2,0,0.1))#
+	coef[1]*sin(x/2)*log(2*x)/5#
+}#
+#
+n    = 100#
+dat = matrix(0,n,1000)#
+x = seq(4,14,l=1000)
+plot(x,aa(x),type="l")#
+for( ii in 1:n){#
+dat[ii,] = aa(x)#
+}
+par(mfrow=c(1,2))#
+plot( dat[1,],type="l", ylim=c(-0.5,0.5))
+for( ii in 1:n){#
+lines(dat[ii,],col=ii)#
+}
+P = (1/n)*matrix(1,n,n)
+P = (1/n)*matrix(1,n,n)#
+Q = (diag(n)-P)
+svd(Q)
+svd(Q)%u
+svd(Q)$u
+svd(Q)$u[,1:(n-1)]
+Mp= svd(Q)$u[,1:(n-1)]
+L = function(R){#
+	Mp%*%R%*%t(Mp)#
+}
+L(diag(n-1))
+Q
+L = function(R){#
+	P + Mp%*%R%*%t(Mp)#
+}
+rdat = L(R)%*%dat#
+#
+plot( rdat[1,],type="l", ylim=c(-0.5,0.5))#
+#
+for( ii in 1:n){#
+lines(rdat[ii,],col=ii)#
+}
+par(mfrow=c(1,2))#
+plot( dat[1,],type="l", ylim=c(-0.5,0.5))#
+#
+for( ii in 1:n){#
+lines(dat[ii,],col=ii)#
+}
+tmp = svd( matrix(rnorm((n-1)^2,0,1),n-1,n-1) )#
+R = tmp$u %*% t(tmp$v)#
+#
+rdat = L(R)%*%dat#
+#
+plot( rdat[1,],type="l", ylim=c(-0.5,0.5))
+for( ii in 1:n){#
+lines(rdat[ii,],col=ii)#
+}
+950*1.1
+950*1.1*1200
+1.75/5
+350*0.4
+(1.75/7)*0.4
+rm(list=ls())#
+setwd('/Users/heecheolchung/Dropbox/MATLAB/TraceRatio19/MB_Yatsunenko12/')#
+#################################################################
+## Habitat#
+#################################################################
+x1 <- read.csv('otutable.csv')#
+dim(x1)
+x1 <- read.csv('taxatable.csv')#
+dim(x1)
+y1 <- read.csv('task-malawi-venezuela.csv')#
+y2 <- read.csv('task-usa-malawi.csv')#
+#
+y1[,1] = as.character(y1[,1])#
+y2[,1] = as.character(y2[,1])#
+y1[,2] = as.character(y1[,2])#
+y2[,2] = as.character(y2[,2])#
+#
+length( y1[,1] )#
+length( unique(y1[,1]) )#
+length( y2[,1] )#
+length( unique(y2[,1]) )#
+#
+length( colnames(x1) )#
+length( unique(colnames(x1)) )#
+#
+sort( intersect( colnames(x1)[-1], y1[,1] ) ) != sort( y1[,1] )#
+sort( intersect( colnames(x1)[-1], y2[,1] ) ) != sort( y2[,1] )
+intersect( sort( y1[,1] ),sort( y2[,1] ) )
+sum( y1[,2] == "GAZ:Malawi" )
+sum( y2[,2] == "GAZ:Malawi" )
+dim(y1)[1] +  dim(y2)[1] - sum( y2[,2] == "GAZ:Malawi" )
+intersect( sort( y1[,1] ),sort( y2[,1] ) )#
+sum( y1[,2] == "GAZ:Malawi" )#
+sum( y2[,2] == "GAZ:Malawi" )#
+dim(y1)[1] +  dim(y2)[1] - sum( y2[,2] == "GAZ:Malawi" )#
+#
+xM <- x1[, y1[y1[,2] == "GAZ:Malawi",1] ]#
+xV <- x1[, y1[y1[,2] == "GAZ:Venezuela",1]]#
+xU <- x1[, y2[y2[,2] == "GAZ:United States of America",1]]#
+#
+xM <- t( as.matrix(xM) )#
+xV <- t( as.matrix(xV) )#
+xU <- t( as.matrix(xU) )#
+#
+nM <- dim(xM)[1]#
+nV <- dim(xV)[1]#
+nU <- dim(xU)[1]
+x <- rbind(xM,xU,xV)#
+sum( apply(x,2,sd)==0 )#
+x <- x[, apply(x,2,sd)!=0]#
+n <- dim( x )[1]#
+p <- dim( x )[2] #
+#
+y <- c( rep(1,nM),rep(2,nV),rep(3,nU))#
+length(y)#
+#
+xn <- x/matrix( rowSums(x),n,p, byrow=FALSE)#
+rowSums(xn)
+image(xn)
+write.csv(xn, file="x.csv")#
+write.csv(y, file="y.csv")#
+#
+dim(x)
+x1 <- read.csv('taxatable.csv')#
+dim(x1)
+y1 <- read.csv('task-malawi-venezuela.csv')#
+y2 <- read.csv('task-usa-malawi.csv')#
+#
+y1[,1] = as.character(y1[,1])#
+y2[,1] = as.character(y2[,1])#
+y1[,2] = as.character(y1[,2])#
+y2[,2] = as.character(y2[,2])#
+#
+length( y1[,1] )#
+length( unique(y1[,1]) )#
+length( y2[,1] )#
+length( unique(y2[,1]) )#
+#
+length( colnames(x1) )#
+length( unique(colnames(x1)) )#
+#
+sort( intersect( colnames(x1)[-1], y1[,1] ) ) != sort( y1[,1] )#
+sort( intersect( colnames(x1)[-1], y2[,1] ) ) != sort( y2[,1] )#
+#
+intersect( sort( y1[,1] ),sort( y2[,1] ) )#
+sum( y1[,2] == "GAZ:Malawi" )#
+sum( y2[,2] == "GAZ:Malawi" )#
+dim(y1)[1] +  dim(y2)[1] - sum( y2[,2] == "GAZ:Malawi" )#
+#
+xM <- x1[, y1[y1[,2] == "GAZ:Malawi",1] ]#
+xV <- x1[, y1[y1[,2] == "GAZ:Venezuela",1]]#
+xU <- x1[, y2[y2[,2] == "GAZ:United States of America",1]]#
+#
+xM <- t( as.matrix(xM) )#
+xV <- t( as.matrix(xV) )#
+xU <- t( as.matrix(xU) )#
+#
+nM <- dim(xM)[1]#
+nV <- dim(xV)[1]#
+nU <- dim(xU)[1]#
+x <- rbind(xM,xU,xV)#
+sum( apply(x,2,sd)==0 )
+x <- rbind(xM,xU,xV)#
+dim(x)
+dim(x1)
+sum( apply(x,2,sd)==0 )
+x <- x[, apply(x,2,sd)!=0]#
+n <- dim( x )[1]#
+p <- dim( x )[2] #
+#
+y <- c( rep(1,nM),rep(2,nV),rep(3,nU))#
+length(y)#
+#
+xn <- x/matrix( rowSums(x),n,p, byrow=FALSE)#
+rowSums(xn)#
+#
+image(xn)#
+#
+write.csv(xn, file="x.csv")#
+write.csv(y, file="y.csv")#
+#
+dim(x)
+rm(list=ls())
+setwd("/Users/heecheolchung/Dropbox/MATLAB/TraceRatio19/Simulation")
+library(MGSDA)
+library(plyr)#
+library(class)
+#----------------------------------------------------------------#
+irep = 1#
+#----------------------------------------------------------------#
+#
+(tm1 = Sys.time())#
+ns	<- c(90,150)#
+nn  <- length(ns)#
+s	<- c(100,50)#
+nsp	<- length(s)#
+nsetting <- 6#
+#iN=1;isp=1;isetting=4#
+p		<- 1000#
+r		<- 3-1#
+nlambda	<- 30#
+testErr <- array(0, dim=c(nsetting,nn,nsp))#
+V <- array(0,dim=c(p,r,nsetting,nn,nsp))#
+#
+#V = array(1:(30*2*6*2*2),dim=c(30,2,6,2,2))#
+#write.csv(V,file="Vtmp.csv")#
+lam	<- 10^seq(-3,log(1,10),l=nlambda)
+iN=1;isp=2;isetting=6
+Xtr	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xtr",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Xtu	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xtu",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Xte	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xte",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Ytr	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Ytr",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Ytu	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Ytu",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Yte	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Yte",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+#
+Xtr	<- matrix( as.numeric( unlist( Xtr ) ), dim(Xtr) )#
+Xtu 	<- matrix( as.numeric( unlist( Xtu ) ), dim(Xtu) )#
+Xte 	<- matrix( as.numeric( unlist( Xte ) ), dim(Xte) )#
+Ytr	<- as.numeric( unlist( Ytr ) )#
+Ytu	<- as.numeric( unlist( Ytu ) )#
+Yte	<- as.numeric( unlist( Yte ) )#
+Xtr <- scale(Xtr);Xtu <- scale(Xtu);Xte <- scale(Xte);#
+#
+Xtr	<- Xtr[order(Ytr),];Ytr <- sort(Ytr)#
+Xtu	<- Xtu[order(Ytu),];Ytu	<- sort(Ytu)#
+Xte	<- Xte[order(Yte),];Yte	<- sort(Yte)					#
+np      <- dim(Xtr)#
+#
+MGSDA   <- function(x) dLDA(Xtr, Ytr, x)#
+discv   <- lapply( alply(lam,1), MGSDA )#
+l0norm = unlist( lapply( discv, function(x) sum( rowSums( x !=0 )!=0 ) ) )#
+#
+if( length( discv[l0norm!=0] ) !=0 ){#
+    V_array <- array( unlist( discv[l0norm!=0] ),dim=c(np[2],r,length(lam[l0norm!=0] )) )#
+}else{#
+    V_array <- array( unlist( discv ),dim=c(np[2],r,length(lam) ) )}#
+ll <- length( discv[l0norm!=0] )
+(tm1 = Sys.time())#
+ns	<- c(90,150)#
+nn  <- length(ns)#
+s	<- c(100,50)#
+nsp	<- length(s)#
+nsetting <- 6#
+#iN=1;isp=1;isetting=4#
+p		<- 1000#
+r		<- 3-1#
+nlambda	<- 30#
+testErr <- array(0, dim=c(nsetting,nn,nsp))#
+V <- array(0,dim=c(p,r,nsetting,nn,nsp))#
+#
+#V = array(1:(30*2*6*2*2),dim=c(30,2,6,2,2))#
+#write.csv(V,file="Vtmp.csv")#
+lam	<- 10^seq(-3,log(1,10),l=nlambda)
+Xtr	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xtr",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Xtu	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xtu",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Xte	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xte",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Ytr	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Ytr",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Ytu	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Ytu",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Yte	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Yte",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+#
+Xtr	<- matrix( as.numeric( unlist( Xtr ) ), dim(Xtr) )#
+Xtu 	<- matrix( as.numeric( unlist( Xtu ) ), dim(Xtu) )#
+Xte 	<- matrix( as.numeric( unlist( Xte ) ), dim(Xte) )#
+Ytr	<- as.numeric( unlist( Ytr ) )#
+Ytu	<- as.numeric( unlist( Ytu ) )#
+Yte	<- as.numeric( unlist( Yte ) )#
+Xtr <- scale(Xtr);Xtu <- scale(Xtu);Xte <- scale(Xte);#
+#
+Xtr	<- Xtr[order(Ytr),];Ytr <- sort(Ytr)#
+Xtu	<- Xtu[order(Ytu),];Ytu	<- sort(Ytu)#
+Xte	<- Xte[order(Yte),];Yte	<- sort(Yte)					#
+np      <- dim(Xtr)#
+#
+MGSDA   <- function(x) dLDA(Xtr, Ytr, x)#
+discv   <- lapply( alply(lam,1), MGSDA )#
+l0norm = unlist( lapply( discv, function(x) sum( rowSums( x !=0 )!=0 ) ) )
+datapath = '/Volumes/HC_Data/RT_LDA_simData/'
+Xtr	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xtr",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Xtu	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xtu",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Xte	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xte",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Ytr	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Ytr",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Ytu	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Ytu",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Yte	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Yte",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+#
+Xtr	<- matrix( as.numeric( unlist( Xtr ) ), dim(Xtr) )#
+Xtu 	<- matrix( as.numeric( unlist( Xtu ) ), dim(Xtu) )#
+Xte 	<- matrix( as.numeric( unlist( Xte ) ), dim(Xte) )#
+Ytr	<- as.numeric( unlist( Ytr ) )#
+Ytu	<- as.numeric( unlist( Ytu ) )#
+Yte	<- as.numeric( unlist( Yte ) )#
+Xtr <- scale(Xtr);Xtu <- scale(Xtu);Xte <- scale(Xte);#
+#
+Xtr	<- Xtr[order(Ytr),];Ytr <- sort(Ytr)#
+Xtu	<- Xtu[order(Ytu),];Ytu	<- sort(Ytu)#
+Xte	<- Xte[order(Yte),];Yte	<- sort(Yte)					#
+np      <- dim(Xtr)#
+#
+MGSDA   <- function(x) dLDA(Xtr, Ytr, x)#
+discv   <- lapply( alply(lam,1), MGSDA )#
+l0norm = unlist( lapply( discv, function(x) sum( rowSums( x !=0 )!=0 ) ) )
+if( length( discv[l0norm!=0] ) !=0 ){#
+    V_array <- array( unlist( discv[l0norm!=0] ),dim=c(np[2],r,length(lam[l0norm!=0] )) )#
+}else{#
+    V_array <- array( unlist( discv ),dim=c(np[2],r,length(lam) ) )}#
+ll <- length( discv[l0norm!=0] )
+lambdas <- lam[1:ll]#
+tuErr   <- rep(1,length(lambdas))#
+	for( l in 1:length(lambdas) ){#
+		if( sum( abs( V_array[,,l] ) ) != 0 ){#
+			fit3nn <- knn(train=Xtr%*%V_array[,,l], test=Xtu%*%V_array[,,l], cl=Ytr, k=3)#
+			tuErr[l] <- mean( fit3nn != Ytu )#
+		}
+}
+bt <- Sys.time()
+bt <- Sys.time()#
+discv   <- lapply( alply(lam,1), MGSDA )#
+l0norm = unlist( lapply( discv, function(x) sum( rowSums( x !=0 )!=0 ) ) )#
+#
+if( length( discv[l0norm!=0] ) !=0 ){#
+    V_array <- array( unlist( discv[l0norm!=0] ),dim=c(np[2],r,length(lam[l0norm!=0] )) )#
+}else{#
+    V_array <- array( unlist( discv ),dim=c(np[2],r,length(lam) ) )}#
+ll <- length( discv[l0norm!=0] )#
+#
+lambdas <- lam[1:ll]#
+tuErr   <- rep(1,length(lambdas))#
+	for( l in 1:length(lambdas) ){#
+		if( sum( abs( V_array[,,l] ) ) != 0 ){#
+			fit3nn <- knn(train=Xtr%*%V_array[,,l], test=Xtu%*%V_array[,,l], cl=Ytr, k=3)#
+			tuErr[l] <- mean( fit3nn != Ytu )#
+		}#
+	}#
+et <- Sys.time()
+et-bt
+bt <- Sys.time()#
+llam = alply(lam,1)#
+#------------------------------------------------#
+discv= lapply( llam, plda)#
+#------------------------------------------------#
+l0norm = unlist( lapply( discv, function(x) sum( rowSums( x !=0 )!=0 ) ) )#
+#
+if (length( discv[l0norm!=0] )!=0){#
+V_array <- array( unlist( discv[l0norm!=0] ),dim=c(np[2],r,length(lam[l0norm!=0] )) )#
+}else V_array <- array( unlist( discv ),dim=c(np[2],r,length(lam) ) )#
+ll <- length( discv[l0norm!=0] )#
+lambdas <- lam[1:ll]#
+tuErr   <- rep(1,length(lambdas))#
+	for( l in 1:length(lambdas) ){#
+		if( sum( abs( V_array[,,l] ) ) != 0 ){#
+			fit3nn <- knn(train=Xtr%*%V_array[,,l], test=Xtu%*%V_array[,,l], cl=Ytr, k=3)#
+			tuErr[l] <- mean( fit3nn != Ytu )#
+		}#
+	}#
+et <- Sys.time()#
+et-bt
+#irep = 5#
+Xtr	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xtr",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Xtu	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xtu",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Xte	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xte",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Ytr	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Ytr",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Ytu	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Ytu",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Yte	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Yte",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+#
+Xtr	<- matrix( as.numeric( unlist( Xtr ) ), dim(Xtr) )#
+Xtu 	<- matrix( as.numeric( unlist( Xtu ) ), dim(Xtu) )#
+Xte 	<- matrix( as.numeric( unlist( Xte ) ), dim(Xte) )#
+Ytr	<- as.numeric( unlist( Ytr ) )#
+Ytu	<- as.numeric( unlist( Ytu ) )#
+Yte	<- as.numeric( unlist( Yte ) )#
+Xtr <- scale(Xtr);Xtu <- scale(Xtu);Xte <- scale(Xte);#
+#
+Xtr	<- Xtr[order(Ytr),];Ytr <- sort(Ytr)#
+Xtu	<- Xtu[order(Ytu),];Ytu	<- sort(Ytu)#
+Xte	<- Xte[order(Yte),];Yte	<- sort(Yte)					#
+np      <- dim(Xtr)#
+plda	<- function(x) PenalizedLDA(Xtr,Ytr,Xtr,lambda=x,K=r,standardized=TRUE)$discrim#
+bt <- Sys.time()#
+llam = alply(lam,1)#
+#------------------------------------------------#
+discv= lapply( llam, plda)#
+#------------------------------------------------#
+l0norm = unlist( lapply( discv, function(x) sum( rowSums( x !=0 )!=0 ) ) )#
+#
+if (length( discv[l0norm!=0] )!=0){#
+V_array <- array( unlist( discv[l0norm!=0] ),dim=c(np[2],r,length(lam[l0norm!=0] )) )#
+}else V_array <- array( unlist( discv ),dim=c(np[2],r,length(lam) ) )#
+ll <- length( discv[l0norm!=0] )#
+lambdas <- lam[1:ll]#
+tuErr   <- rep(1,length(lambdas))#
+	for( l in 1:length(lambdas) ){#
+		if( sum( abs( V_array[,,l] ) ) != 0 ){#
+			fit3nn <- knn(train=Xtr%*%V_array[,,l], test=Xtu%*%V_array[,,l], cl=Ytr, k=3)#
+			tuErr[l] <- mean( fit3nn != Ytu )#
+		}#
+	}#
+et <- Sys.time()#
+et-bt
+(tm1 = Sys.time())#
+ns	<- c(90,150)#
+nn  <- length(ns)#
+s	<- c(100,50)#
+nsp	<- length(s)#
+nsetting <- 6#
+#iN=1;isp=1;isetting=4#
+p		<- 1000#
+r		<- 3-1#
+nlambda	<- 30#
+lam	<- 10^seq(-3,log(5,10),l=nlambda)#
+testErr <- array(0, dim=c(nsetting,nn,nsp))#
+V <- array(0,dim=c(p,r,nsetting,nn,nsp))#
+#
+#V = array(1:(30*2*6*2*2),dim=c(30,2,6,2,2))#
+#write.csv(V,file="Vtmp.csv")
+Xtr	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xtr",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Xtu	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xtu",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Xte	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xte",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Ytr	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Ytr",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Ytu	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Ytu",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Yte	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Yte",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+#
+Xtr	<- matrix( as.numeric( unlist( Xtr ) ), dim(Xtr) )#
+Xtu 	<- matrix( as.numeric( unlist( Xtu ) ), dim(Xtu) )#
+Xte 	<- matrix( as.numeric( unlist( Xte ) ), dim(Xte) )#
+Ytr	<- as.numeric( unlist( Ytr ) )#
+Ytu	<- as.numeric( unlist( Ytu ) )#
+Yte	<- as.numeric( unlist( Yte ) )#
+Xtr <- scale(Xtr);Xtu <- scale(Xtu);Xte <- scale(Xte);#
+#
+Xtr	<- Xtr[order(Ytr),];Ytr <- sort(Ytr)#
+Xtu	<- Xtu[order(Ytu),];Ytu	<- sort(Ytu)#
+Xte	<- Xte[order(Yte),];Yte	<- sort(Yte)					#
+np      <- dim(Xtr)#
+plda	<- function(x) PenalizedLDA(Xtr,Ytr,Xtr,lambda=x,K=r,standardized=TRUE)$discrim#
+bt <- Sys.time()#
+llam = alply(lam,1)#
+#------------------------------------------------#
+discv= lapply( llam, plda)#
+#------------------------------------------------#
+l0norm = unlist( lapply( discv, function(x) sum( rowSums( x !=0 )!=0 ) ) )#
+#
+if (length( discv[l0norm!=0] )!=0){#
+V_array <- array( unlist( discv[l0norm!=0] ),dim=c(np[2],r,length(lam[l0norm!=0] )) )#
+}else V_array <- array( unlist( discv ),dim=c(np[2],r,length(lam) ) )#
+ll <- length( discv[l0norm!=0] )#
+lambdas <- lam[1:ll]#
+tuErr   <- rep(1,length(lambdas))#
+	for( l in 1:length(lambdas) ){#
+		if( sum( abs( V_array[,,l] ) ) != 0 ){#
+			fit3nn <- knn(train=Xtr%*%V_array[,,l], test=Xtu%*%V_array[,,l], cl=Ytr, k=3)#
+			tuErr[l] <- mean( fit3nn != Ytu )#
+		}#
+	}#
+et <- Sys.time()#
+et-bt
+ns	<- c(90,150)#
+nn  <- length(ns)#
+s	<- c(100,50)#
+nsp	<- length(s)#
+nsetting <- 6#
+#iN=1;isp=1;isetting=4#
+p		<- 1000#
+r		<- 3-1#
+nlambda	<- 30#
+nalpha  <- 10#
+#
+alph  <- seq(0,1,l=nalpha)#
+lam   <- 10^seq(-3,log(10,10),l=nlambda)
+testErr <- array(0, dim=c(nsetting,nn,nsp))#
+V <- array(0,dim=c(p,r+1,nsetting,nn,nsp))#
+#
+#V = array(1:(30*2*6*2*2),dim=c(30,2,6,2,2))#
+#write.csv(V,file="Vtmp.csv")
+Xtr	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xtr",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Xtu	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xtu",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Xte	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Xte",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Ytr	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Ytr",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Ytu	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Ytu",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+Yte	<- read.csv( paste(datapath,'n',ns[iN],'s',s[isp],"/",#
+					"Yte",isetting,"_",irep,".csv",sep=""), header=FALSE )#
+#
+Xtr	<- matrix( as.numeric( unlist( Xtr ) ), dim(Xtr) )#
+Xtu 	<- matrix( as.numeric( unlist( Xtu ) ), dim(Xtu) )#
+Xte 	<- matrix( as.numeric( unlist( Xte ) ), dim(Xte) )#
+Ytr	<- as.numeric( unlist( Ytr ) )#
+Ytu	<- as.numeric( unlist( Ytu ) )#
+Yte	<- as.numeric( unlist( Yte ) )#
+Xtr <- scale(Xtr);Xtu <- scale(Xtu);Xte <- scale(Xte);#
+#
+Xtr	<- Xtr[order(Ytr),];Ytr <- sort(Ytr)#
+Xtu	<- Xtu[order(Ytu),];Ytu	<- sort(Ytu)#
+Xte	<- Xte[order(Yte),];Yte	<- sort(Yte)					#
+np      <- dim(Xtr)#
+tuErr   <- matrix(0,nalpha, nlambda)
+bt <- Sys.time()#
+tuErrlist <- foreach( aa=1:nalpha) %dopar%{#
+			mglm	<- glmnet(Xtr,Ytr,family="multinomial", alpha = alph[aa], lambda = lam, type.multinomial = "grouped")#
+			predTu<- predict(mglm, newx = Xtu, type="class")#
+			lamlim<- dim(predTu)[2]#
+			tuneErr<- rep(0,nlambda)#
+#
+				for( ll in 1:nlambda ){#
+					tuneErr[ll] <- mean(  as.numeric( predTu[,ll] ) != Ytu  )#
+					}#
+				tuneErr}#
+tuErr <- t( matrix( unlist( tuErrlist ),nlambda, nalpha ) )					#
+et <- Sys.time()#
+et-bt
+library(glmnet)
+tuErr   <- matrix(0,nalpha, nlambda)#
+bt <- Sys.time()#
+tuErrlist <- foreach( aa=1:nalpha) %dopar%{#
+			mglm	<- glmnet(Xtr,Ytr,family="multinomial", alpha = alph[aa], lambda = lam, type.multinomial = "grouped")#
+			predTu<- predict(mglm, newx = Xtu, type="class")#
+			lamlim<- dim(predTu)[2]#
+			tuneErr<- rep(0,nlambda)#
+#
+				for( ll in 1:nlambda ){#
+					tuneErr[ll] <- mean(  as.numeric( predTu[,ll] ) != Ytu  )#
+					}#
+				tuneErr}#
+tuErr <- t( matrix( unlist( tuErrlist ),nlambda, nalpha ) )					#
+et <- Sys.time()#
+et-bt
+library(doParallel)#
+registerDoParallel(5)  # use multicore, set to the number of our cores
+tuErr   <- matrix(0,nalpha, nlambda)#
+bt <- Sys.time()#
+tuErrlist <- foreach( aa=1:nalpha) %dopar%{#
+			mglm	<- glmnet(Xtr,Ytr,family="multinomial", alpha = alph[aa], lambda = lam, type.multinomial = "grouped")#
+			predTu<- predict(mglm, newx = Xtu, type="class")#
+			lamlim<- dim(predTu)[2]#
+			tuneErr<- rep(0,nlambda)#
+#
+				for( ll in 1:nlambda ){#
+					tuneErr[ll] <- mean(  as.numeric( predTu[,ll] ) != Ytu  )#
+					}#
+				tuneErr}#
+tuErr <- t( matrix( unlist( tuErrlist ),nlambda, nalpha ) )					#
+et <- Sys.time()#
+et-bt
+tuErr   <- matrix(0,nalpha, nlambda)#
+bt <- Sys.time()#
+tuErrlist <- foreach( aa=1:nalpha) %dopar%{#
+			mglm	<- glmnet(Xtr,Ytr,family="multinomial", alpha = alph[aa], lambda = lam, type.multinomial = "grouped")#
+			predTu<- predict(mglm, newx = Xtu, type="class")#
+			lamlim<- dim(predTu)[2]#
+			tuneErr<- rep(0,nlambda)#
+#
+				for( ll in 1:nlambda ){#
+					tuneErr[ll] <- mean(  as.numeric( predTu[,ll] ) != Ytu  )#
+					}#
+				tuneErr}#
+tuErr <- t( matrix( unlist( tuErrlist ),nlambda, nalpha ) )					#
+et <- Sys.time()#
+et-bt
+alph
+lam
+tuErr   <- matrix(0,nalpha, nlambda)#
+bt <- Sys.time()#
+tuErrlist <- foreach( aa=1:nalpha) %dopar%{#
+			mglm	<- glmnet(Xtr,Ytr,family="multinomial", alpha = alph[aa], lambda = lam, type.multinomial = "grouped")#
+			predTu<- predict(mglm, newx = Xtu, type="class")#
+			lamlim<- dim(predTu)[2]#
+			tuneErr<- rep(0,nlambda)#
+#
+				for( ll in 1:nlambda ){#
+					tuneErr[ll] <- mean(  as.numeric( predTu[,ll] ) != Ytu  )#
+					}#
+				tuneErr}#
+tuErr <- t( matrix( unlist( tuErrlist ),nlambda, nalpha ) )					#
+et <- Sys.time()#
+et-bt

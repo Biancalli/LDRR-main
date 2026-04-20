@@ -1,0 +1,360 @@
+matplot(ys,type="l")
+matplot(t(ys),type="l")
+matplot(t(ys[1,]),type="l")
+ys[1,]
+matplot(t(ys[2,]),type="l")
+matplot(t(ys[10,]),type="l")
+ys[10,]
+matplot(t(ys),type="l")
+n  <- 50#
+x1 <- rnorm(n)#
+x2 <- rnorm(n)#
+e  <- rnorm(n)#
+#
+y = sign(x1)*log(abs(x2+.5)) + e#
+#
+x1 <- x1[order(y)]#
+x2 <- x2[order(y)]#
+y  <- y[order(y)]#
+#
+library(splines)#
+ys <- bs(y,degree=10,intercept=TRUE)#
+#
+plot( y)#
+matplot(ys,type="l")#
+image( cor(ys)[,10:1] )#
+#
+matplot(t(ys),type="l")
+n  <- 100#
+x1 <- rnorm(n)#
+x2 <- rnorm(n)#
+e  <- rnorm(n)#
+#
+y = sign(x1)*log(abs(x2+.5)) + e#
+#
+x1 <- x1[order(y)]#
+x2 <- x2[order(y)]#
+y  <- y[order(y)]#
+#
+library(splines)#
+ys <- bs(y,degree=10,intercept=TRUE)#
+#
+plot( y)#
+matplot(ys,type="l")
+n  <- 100#
+x1 <- rnorm(n)#
+x2 <- rnorm(n)#
+e  <- rnorm(n)#
+#
+y = sign(x1)*log(abs(x2+.5)) + e#
+#
+x1 <- x1[order(y)]#
+x2 <- x2[order(y)]#
+y  <- y[order(y)]#
+#
+library(splines)#
+ys <- bs(y,degree=5,intercept=TRUE)#
+#
+plot( y)#
+matplot(ys,type="l")
+ys
+y
+ygrid<-seq( min(y),max(y), l=1000)
+plot( y)
+ygrid<-seq( min(y),max(y), l=100)
+predict(ys,ygrid)
+predict(ys,ygrid,type="response")
+?bs
+lm(y~ys)
+lm(y~-1+ys)
+ys <- bs(y,degree=5,intercept=TRUE)
+plot( y)
+dim(ys)
+lm(y~-1+ys)
+m1 <-lm(y~-1+ys)
+predict(m1,ygrid,type="response")
+m1 <-lm(y~-1+ys)#
+predict(m1,ygrid,type="response")
+predict(m1,data.frame(ygrid),type="response")
+ygrid<-seq( min(y),max(y), l=1000)
+m1 <-lm(y~-1+ys)#
+predict(m1,data.frame(ygrid),type="response")
+dim(women)
+women
+ygrid
+m1 <-lm(y~-1+ys)
+m1
+predict(m1,data.frame(ys<-ygrid),type="response")
+m1 <-lm(y~-1+ys)
+library(splines)#
+ys <- bs(y,degree=5,intercept=TRUE)#
+#
+plot( y)#
+matplot(ys,type="l")#
+ygrid<-seq( min(y),max(y), l=1000)#
+plot( y)#
+#
+m1 <-lm(y~-1+ys)
+predict(m1,data.frame(ys<-ygrid),type="response")
+ygrid<-seq( min(y),max(y), l=1000)
+ygrid<-seq( min(y),max(y), l=500)
+m1
+seq( 1,n, l=1)
+seq( 1,n, l=n)
+plot( y)#
+x  <- seq( 1,n, l=n)
+m1 <-lm(y~-1+bs(y,degree=5,intercept=TRUE))
+m1
+predict(m1,data.frame(ys<-ygrid),type="response")
+predict(m1,data.frame(ys<-ygrid))
+require(stats); require(graphics)#
+bs(women$height, df = 5)#
+summary(fm1 <- lm(weight ~ bs(height, df = 5), data = women))#
+#
+## example of safe prediction#
+plot(women, xlab = "Height (in)", ylab = "Weight (lb)")#
+ht <- seq(57, 73, length.out = 200)#
+lines(ht, predict(fm1, data.frame(height = ht)))
+A = matrix(c(1,2,2,1),2,2)
+A
+A = matrix(c(1,2,2,1),2,2)#
+B = matrix(c(3,1,1,3),2,2)
+A%*%B
+B%*%A
+A = matrix(c(1,2,2,1),2,2)#
+B = matrix(c(2,-1,-1,2),2,2)#
+#
+A%*%B
+B%*%A
+A
+A = matrix(c(1,2,2,1),2,2)#
+B = matrix(c(1,-2,-2,1),2,2)#
+#
+A%*%B#
+B%*%A
+A = matrix(c(1,2,4,2),2,2)#
+B = matrix(c(1,-2,-2,1),2,2)#
+#
+A%*%B
+A
+A%*%B
+A
+A = matrix(c(1,1,1,1),2,2)#
+B = matrix(c(1,-2,-2,1),2,2)#
+#
+A%*%B
+B%*%A
+A = matrix(c(2,1,1,2),2,2)#
+B = matrix(c(1,2,2,1),2,2)#
+#
+A%*%B
+B%*%A
+A = matrix(c(1,1,1,2),2,2)
+A = matrix(c(1,1,1,2),2,2)#
+B = matrix(c(1,2,2,1),2,2)#
+#
+A%*%B
+A
+B
+install.packages("BayesSAE")
+library(BayesSAE)
+n = 1e6
+x = rnorm(n)
+mean(x^6)
+mean(x^3)
+mean(x^4)
+mean(x^6)
+n = 5e6#
+x = rnorm(n)#
+#
+mean(x^6)
+matrix(c(1,0,3,0,3,0,3,0,15),3,3)
+x = matrix(c(1,0,3,0,3,0,3,0,15),3,3)
+det(x)
+svd(x)
+eig(x)
+eigen(x)
+sort(x)
+x <- seq(-2,2,l=1000)
+y = x^2
+plot(x,y)
+y = (x+rnorm(1000))^2
+plot(x,y)
+y = (x+0.1*rnorm(1000))^2#
+#
+plot(x,y)
+y = (x+0.5*rnorm(1000))^2
+plot(x,y)
+library(splines)
+n = 1e3#
+x = rnorm(n)
+y = 2*x^2 + rnorm(n)#
+#
+plot(x,y)
+n = 500#
+x = rnorm(n)
+y = sin(x)*x^2 + rnorm(n)
+plot(x,y)
+y = sin(2*x)*x^2 + rnorm(n)#
+#
+plot(x,y)
+y = (x+0.5*rnorm(1000))^2
+lm(y~bs(x,5) )
+library(splines)
+lm(y~bs(x,degree=3) )
+x
+y
+?bs
+bs(x,degree=3)
+data.frame(y=y,x=x)
+dat <- data.frame(y=y,x=x)
+lm(y~bs(x,degree=3),data=dat )
+m <- lm(y~bs(x,degree=3),data=dat )
+lm$coef
+m$coef
+model.matrix(m)
+bs(x,degree=3)
+model.matrix(m)
+setwd("/Users/heecheolchung/Dropbox/MATLAB/TraceRatio19/")#
+#source("http://www.bioconductor.org/biocLite.R")#
+#biocLite("GEOquery")#
+library(Biobase)#
+library(GEOquery)
+source("http://www.bioconductor.org/biocLite.R")
+biocLite("GEOquery")
+gds <- getGEO(filename='GDS4922')
+library(Biobase)#
+library(GEOquery)#
+#
+gds <- getGEO(filename='GDS4922')
+getGEO("GSE4922", GSEMatrix = T, getGPL = F)
+gds <- getGEO("GSE4922", GSEMatrix = T, getGPL = F)
+Meta(gds)$sample_count
+gds
+as.numeric( Meta(gds)$sample_count  )
+nci.data <- read.table(url("https://web.stanford.edu/~hastie/ElemStatLearn/datasets/nci.data.csv"),#
+	sep=",",row.names=1,header=TRUE)#
+nci.label <-scan(url("https://web.stanford.edu/~hastie/ElemStatLearn/datasets/nci.label",what="")
+dim(nci.data)
+nci.data
+str(nci.data)
+nci.label
+nci.label
+nci.label <-scan(url("https://web.stanford.edu/~hastie/ElemStatLearn/datasets/nci.label",what="")
+nci.label <-scan(url("https://web.stanford.edu/~hastie/ElemStatLearn/datasets/nci.label",what="")
+)
+nci.label <-scan(url("https://web.stanford.edu/~hastie/ElemStatLearn/datasets/nci.label.txt"))
+nci.label
+nci.label <-read.table(url("https://web.stanford.edu/~hastie/ElemStatLearn/datasets/nci.label.txt"))
+nci.label
+str(nci.data)
+dim(nci.data)
+dat <- as.matrix(nci.data)
+dim(dat)
+head(dat )
+dat <- t(dat)
+dim(dat)
+nci.label
+table( nci.label )
+dim(dat)
+gds <- getGEO(filename='GSE70880')
+?GEOquery
+??GEOquery
+gse <- getGEO(filename=system.file("extdata/GSE70880.txt.gz",package="GEOquery"))
+dat <-read.table( "GSM1821083_US10313827.text")
+getwd()
+setwd("/Users/heecheolchung/Dropbox/MATLAB/TraceRatio19/")
+dat <-read.table( "GSM1821083_US10313827.text")
+dat <-read.table( "GSM1821083_US10313827.txt")
+dat
+dim( dat )
+dat <-read.table( "GSM1821083_US10313827_253831410045_S01_GE2_107_Sep09_1_1a.txt")
+dim( dat )
+dat <-read.table( "GSM1821083_US10313827_253831410045_S01_GE2_107_Sep09_1_1b.txt")
+dim( dat )
+dat <-read.table( "GSM1821084_US10313827_253831410045_S01_GE2_107_Sep09_1_1b.txt")
+dim( dat )
+rm dat
+rm(dat)
+dat <-read.table( "GSM1821084_US10313827_253831410045_S01_GE2_107_Sep09_1_1b.txt")
+dim( dat )
+dat <-read.table( "GSM1821083_US10313827_253831410045_S01_GE2_107_Sep09_1_1a.txt")
+dim( dat )
+?read.table
+dat <-read.table( "GSM1821083_US10313827_253831410045_S01_GE2_107_Sep09_1_1a.txt",skip=1)
+dat <-read.table( "GSM1821083_US10313827_253831410045_S01_GE2_107_Sep09_1_1a.txt",skip=2)
+dat <-read.table( "GSM1821083_US10313827_253831410045_S01_GE2_107_Sep09_1_1a.txt",skip=10)
+dat <-read.table( "GSM1821083_US10313827_253831410045_S01_GE2_107_Sep09_1_1a.txt",skip=11)
+dat <-read.table( "GSM1821083_US10313827_253831410045_S01_GE2_107_Sep09_1_1a.txt",skip=8)
+dat <-read.csv( "GSM1821083_US10313827_253831410045_S01_GE2_107_Sep09_1_1a.txt",skip=8)
+dim( dat )
+dat <-read.csv( "GSM1821083_US10313827_253831410045_S01_GE2_107_Sep09_1_1a.csv",skip=8)
+dim( dat )
+head( dat )
+dat[1:10,1:10]
+dat[1:10,1:50]
+dat[1:50,1:10]
+dat[1:50,1:5]
+data[,1]
+data[1,]
+dat[1,]
+dat[1:50,5:15]
+dat[1:100,5:15]
+dat[1:100,18:25]
+if (!requireNamespace("BiocManager", quietly = TRUE))#
+    install.packages("BiocManager")#
+#
+BiocManager::install("DLBCL")
+data(dataLym)
+library(DLBCL)#
+data(dataLym)
+str(dataLym)
+dataLym$label
+str(dataLym)
+data(exprLym)
+str(exprLym)
+dim(exprLym)
+exprLym[,1]
+exprLym[,2]
+exprLym
+exprs(exprLym)[1:10,]
+dim( exprs(exprLym) )
+dat <- exprs(exprLym)
+dat[,1]
+dat[,2]
+dim(dat)
+dat[1,]
+dat[1:10,]
+label(exprLym)
+exprLym
+dataLym$label
+str(dataLym)
+exprLym
+exprs(exprLym)[1:10,]
+data(exprLym)
+exprLym
+exprLym
+exprLym
+dim( exprs(exprLym)[1:10,] )
+status
+str(exprLym)
+attributes(exprLym)
+exprLym.Status
+exprLym$Status
+exprLym$phenoData
+exprLym
+exprLym[[1]]
+exprLym[[2]]
+exprLym[[3]]
+exprs(exprLym)[1,]
+exprs(exprLym)[2,]
+exprLym[[3]]
+exprLym[[1]]
+exprLym[[10]]
+exprLym[[9]]
+exprLym[[7]]
+exprLym[[5]]
+exprLym[[4]]
+exprLym[[3]]
+exprLym[[2]]
+exprLym[[1]]

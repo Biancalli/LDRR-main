@@ -1,0 +1,356 @@
+---
+title: "plot_lr2"
+output: html_document
+---
+
+```{r}
+library(ggplot2)
+library(gridExtra) # or library(cowplot)
+library(cowplot)
+library(tidyverse)
+```
+
+```{r}
+error1 <- results[[3]]$error
+error2 <- results[[4]]$error[,2:3]
+sd1 <- results[[3]]$sd_mat
+sd2 <- results[[4]]$sd_mat[,2:3]
+
+error <- cbind(error1, error2)
+sd <- cbind(sd1, sd2)
+
+results[[length(results)]]$error <- error
+results[[length(results)]]$sd_mat <- sd
+
+save(results, file = '~/Documents/uoft/Research Code/LDRR-main/mcLDA/results/simulation/results_lr_vary_n2.RData')
+
+save(results, file = '~/Documents/uoft/Research Code/LDRR-main/mcLDA/results/simulation/results_lr_vary_p2.RData')
+```
+
+```{r}
+load('../../results/simulation/results_lr_vary_n2.RData')
+data1 <- results[[length(results)]]
+data_n <- data.frame(n = data1$n,
+                  error = c(data1$error),
+                  sd_mat = c(data1$sd_mat),
+                  methods = c(rep(colnames(data1$error), each = length(data1$n))))
+
+data_n$methods[data_n$methods == "LDRR-F(RR)"] <- c('LDRR(RR), LDRR-F(RR)')
+data_n$methods[data_n$methods == "LDRR-F(RR+L2)"] <- c('LDRR(RR+L2), LDRR-F(RR+L2)')
+data_n <- data_n %>% filter(!methods %in% c("FastPOI-L", "dmSLDA", 'FastPOI-C'))
+data_n$methods <- factor(data_n$methods, levels = c(
+  'Benchmark', 'LDRR(RR), LDRR-F(RR)', 'LDRR(RR+L2), LDRR-F(RR+L2)', 'PCLDA','PenalizedLDA',
+  'PAMR', 'RDA', 'MSDA', 'SLDTR',  'FastPOI-C'
+))
+
+load('../../results/simulation/results_lr_vary_p2.RData')
+data2 <- results[[length(results)]]
+data_p <- data.frame(p = data2$p,
+                  error = c(data2$error),
+                  sd_mat = c(data2$sd_mat),
+                  methods = c(rep(colnames(data2$error), each = length(data2$p))))
+data_p$methods[data_p$methods == "LDRR-F(RR)"] <- c('LDRR(RR), LDRR-F(RR)')
+data_p$methods[data_p$methods == "LDRR-F(RR+L2)"] <- c('LDRR(RR+L2), LDRR-F(RR+L2)')
+data_p <- data_p %>% filter(!methods %in% c("FastPOI-L", "dmSLDA", 'FastPOI-C'))
+data_p$methods <- factor(data_p$methods, levels = c(
+  'Benchmark', 'LDRR(RR), LDRR-F(RR)', 'LDRR(RR+L2), LDRR-F(RR+L2)', "PCLDA",'PenalizedLDA',
+  'PAMR', 'RDA', 'MSDA', 'SLDTR',  'FastPOI-C'
+))
+```
+
+
+```{r}
+
+# Plot for varying n
+fig1 <- ggplot(data_n, aes(x=n, y=error, color=methods, linetype=methods, shape=methods)) +
+  geom_line() +
+  geom_point() + 
+  labs(y='Error Rate', x='n') +
+  theme(
+    panel.background = element_rect(fill="white", color="black"),
+    plot.background = element_rect(fill="white"),
+    panel.grid.major = element_blank(), # Remove major grid lines
+    panel.grid.minor = element_blank(), # Remove minor grid lines
+    legend.position = 'none' # We will add the legend separately
+  ) +
+  scale_x_continuous(breaks = data_n$n) +
+  scale_color_manual(values = c(
+    'Benchmark' = 'red',
+    'LDRR(RR), LDRR-F(RR)' = 'blue',
+    'LDRR(RR+L2), LDRR-F(RR+L2)' = 'green',
+    'PCLDA' = 'deeppink',
+    'PenalizedLDA' = 'purple',
+    'PAMR' = 'orange',
+    'RDA' = 'plum',
+    'MSDA' = 'lightblue',
+    'SLDTR' = '#69b3a2',
+    'FastPOI-C' = 'cyan'
+  )) +
+  scale_linetype_manual(values = c(
+    'Benchmark' = 1,
+    'LDRR(RR), LDRR-F(RR)' = 2,
+    'LDRR(RR+L2), LDRR-F(RR+L2)' = 3,
+    'PCLDA' = 5,
+    'PenalizedLDA' = 4,
+    'PAMR' = 5,
+    'RDA' = 6,
+    'MSDA' = 1,
+    'SLDTR' = 2,
+    'FastPOI-C' = 3
+  )) +
+  scale_shape_manual(values = c(
+    'Benchmark' = 1,
+    'LDRR(RR), LDRR-F(RR)' = 2,
+    'LDRR(RR+L2), LDRR-F(RR+L2)' = 3,
+    'PCLDA' = 11,
+    'PenalizedLDA' = 4,
+    'PAMR' = 5,
+    'RDA' = 6,
+    'MSDA' = 7,
+    'SLDTR' = 8,
+    'FastPOI-C' = 10
+  )) 
+# Plot for varying p
+fig2 <- ggplot(data_p, aes(x=p, y=error, color=methods, linetype=methods, shape=methods)) +
+  geom_line() +
+  geom_point() + 
+  labs(y='Error Rate', x='p') +
+  theme(
+    panel.background = element_rect(fill="white", color="black"),
+    plot.background = element_rect(fill="white"),
+    panel.grid.major = element_blank(), # Remove major grid lines
+    panel.grid.minor = element_blank(), # Remove minor grid lines
+    legend.position = 'none' # No legend displayed
+  ) +
+  scale_x_continuous(breaks = data_p$p) +
+  scale_color_manual(values = c(
+    'Benchmark' = 'red',
+    'LDRR(RR), LDRR-F(RR)' = 'blue',
+    'LDRR(RR+L2), LDRR-F(RR+L2)' = 'green',
+    'PCLDA' = 'deeppink',
+    'PenalizedLDA' = 'purple',
+    'PAMR' = 'orange',
+    'RDA' = 'plum',
+    'MSDA' = 'lightblue',
+    'SLDTR' = '#69b3a2',
+    'FastPOI-C' = 'cyan'
+  )) +
+  scale_linetype_manual(values = c(
+    'Benchmark' = 1,
+    'LDRR(RR), LDRR-F(RR)' = 2,
+    'LDRR(RR+L2), LDRR-F(RR+L2)' = 3,
+    'PCLDA' = 5,
+    'PenalizedLDA' = 4,
+    'PAMR' = 5,
+    'RDA' = 6,
+    'MSDA' = 1,
+    'SLDTR' = 2,
+    'FastPOI-C' = 3
+  )) +
+  scale_shape_manual(values = c(
+    'Benchmark' = 1,
+    'LDRR(RR), LDRR-F(RR)' = 2,
+    'LDRR(RR+L2), LDRR-F(RR+L2)' = 3,
+    'PCLDA' = 11,
+    'PenalizedLDA' = 4,
+    'PAMR' = 5,
+    'RDA' = 6,
+    'MSDA' = 7,
+    'SLDTR' = 8,
+    'FastPOI-C' = 10
+  )) 
+
+white_theme <- theme(
+  panel.background = element_rect(fill="white", color="black"), # white panel background
+  plot.background = element_rect(fill="white", color="white"),  # white plot background
+  panel.grid.major = element_blank(),  # remove major grid lines
+  panel.grid.minor = element_blank(),  # remove minor grid lines
+  legend.background = element_rect(fill="white", color="white") # white legend background
+)
+
+
+
+# Extract the legend
+legend <- get_legend(fig1 + theme(legend.position = 'right'))
+
+# Place the two plots side by side and add the legend on the right
+
+fig_combined <- plot_grid(fig1, fig2, legend , ncol = 3, rel_widths = c(3, 3, 1.5))+ theme(legend.background = element_rect(fill = "white", colour = "white"))
+# Display the combined plot
+fig_combined
+```
+```{r}
+ggsave("combined_plots_np25.png", fig_combined, device="png", path="../../outputs/plotlr2/", units="in", dpi=300, width = 13, height = 4,  bg = "white")
+```
+
+# Vary L and eta
+```{r}
+error1 <- results[[3]]$error
+error2 <- results[[4]]$error[,2:3]
+sd1 <- results[[3]]$sd_mat
+sd2 <- results[[4]]$sd_mat[,2:3]
+
+error <- cbind(error1, error2)
+sd <- cbind(sd1, sd2)
+
+results[[length(results)]]$error <- error
+results[[length(results)]]$sd_mat <- sd
+
+save(results, file = '~/Documents/uoft/Research Code/LDRR-main/mcLDA/results/simulation/results_lr_vary_uA2.RData')
+
+save(results, file = '~/Documents/uoft/Research Code/LDRR-main/mcLDA/results/simulation/results_lr_vary_L2.RData')
+```
+
+
+```{r}
+load('../../results/simulation/results_lr_vary_L2.RData')
+data3 <- results[[length(results)]]
+
+data_L <- data.frame(L = data3$L,
+                  error = c(data3$error),
+                  methods = c(rep(colnames(data3$error), each = length(data3$L))))
+data_L$methods[data_L$methods == "LDRR-F(RR)"] <- c('LDRR(RR), LDRR-F(RR)')
+data_L$methods[data_L$methods == "LDRR-F(RR+L2)"] <- c('LDRR(RR+L2), LDRR-F(RR+L2)')
+data_L <- data_L %>% filter(!methods %in% c("FastPOI-L", "dmSLDA",'FastPOI-C'))
+data_L$methods <- factor(data_L$methods, levels = c(
+  'Benchmark', 'LDRR(RR), LDRR-F(RR)', 'LDRR(RR+L2), LDRR-F(RR+L2)', 'PCLDA', 'PenalizedLDA',
+  'PAMR', 'RDA', 'MSDA', 'SLDTR',  'FastPOI-C'
+))
+load('../../results/simulation/results_lr_vary_uA2.RData')
+data4 <- results[[length(results)]]
+data_eta <- data.frame(eta = data4$uA,
+                  error = c(data4$error),
+                  methods = c(rep(colnames(data4$error), each = length(data4$uA))))
+data_eta$methods[data_eta$methods == "LDRR-F(RR)"] <- c('LDRR(RR), LDRR-F(RR)')
+data_eta$methods[data_eta$methods == "LDRR-F(RR+L2)"] <- c('LDRR(RR+L2), LDRR-F(RR+L2)')
+data_eta <- data_eta %>% filter(!methods %in% c("FastPOI-L", "dmSLDA", 'FastPOI-C'))
+data_eta$methods <- factor(data_eta$methods, levels = c(
+  'Benchmark', 'LDRR(RR), LDRR-F(RR)', 'LDRR(RR+L2), LDRR-F(RR+L2)', 'PCLDA','PenalizedLDA',
+  'PAMR', 'RDA', 'MSDA', 'SLDTR',  'FastPOI-C'
+))
+```
+
+```{r}
+#Define the custom labels for the legen
+# Plot for varying L
+fig3 <- ggplot(data_L, aes(x=L, y=error, color=methods, linetype=methods, shape=methods)) +
+  geom_line() +
+  geom_point() + 
+  labs(y='Error Rate', x='L') +
+  theme(
+    panel.background = element_rect(fill="white", color="black"),
+    plot.background = element_rect(fill="white"),
+    panel.grid.major = element_blank(), # Remove major grid lines
+    panel.grid.minor = element_blank(), # Remove minor grid lines
+    legend.position = 'none' # We will add the legend separately
+  ) +
+  scale_x_continuous(breaks = data_L$L) +
+  scale_color_manual(values = c(
+    'Benchmark' = 'red',
+    'LDRR(RR), LDRR-F(RR)' = 'blue',
+    'LDRR(RR+L2), LDRR-F(RR+L2)' = 'green',
+    'PCLDA' = 'deeppink',
+    'PenalizedLDA' = 'purple',
+    'PAMR' = 'orange',
+    'RDA' = 'plum',
+    'MSDA' = 'lightblue',
+    'SLDTR' = '#69b3a2',
+    'FastPOI-C' = 'cyan'
+  )) +
+  scale_linetype_manual(values = c(
+    'Benchmark' = 1,
+    'LDRR(RR), LDRR-F(RR)' = 2,
+    'LDRR(RR+L2), LDRR-F(RR+L2)' = 3,
+    'PCLDA' = 5,
+    'PenalizedLDA' = 4,
+    'PAMR' = 5,
+    'RDA' = 6,
+    'MSDA' = 1,
+    'SLDTR' = 2,
+    'FastPOI-C' = 3
+  )) +
+  scale_shape_manual(values = c(
+    'Benchmark' = 1,
+    'LDRR(RR), LDRR-F(RR)' = 2,
+    'LDRR(RR+L2), LDRR-F(RR+L2)' = 3,
+    'PCLDA' = 11,
+    'PenalizedLDA' = 4,
+    'PAMR' = 5,
+    'RDA' = 6,
+    'MSDA' = 7,
+    'SLDTR' = 8,
+    'FastPOI-C' = 10
+  )) 
+# Plot for varying eta
+fig4 <- ggplot(data_eta, aes(x=eta, y=error, color=methods, linetype=methods, shape=methods)) +
+  geom_line() +
+  geom_point() + 
+  labs(y='Error Rate', x=expression(eta)) +
+  theme(
+    panel.background = element_rect(fill="white", color="black"),
+    plot.background = element_rect(fill="white"),
+    panel.grid.major = element_blank(), # Remove major grid lines
+    panel.grid.minor = element_blank(), # Remove minor grid lines
+    legend.position = 'none' # No legend displayed
+  ) +
+  scale_x_continuous(breaks = data_eta$eta) +
+  scale_color_manual(values = c(
+    'Benchmark' = 'red',
+    'LDRR(RR), LDRR-F(RR)' = 'blue',
+    'LDRR(RR+L2), LDRR-F(RR+L2)' = 'green',
+    'PCLDA' = 'deeppink',
+    'PenalizedLDA' = 'purple',
+    'PAMR' = 'orange',
+    'RDA' = 'plum',
+    'MSDA' = 'lightblue',
+    'SLDTR' = '#69b3a2',
+    'FastPOI-C' = 'cyan'
+  )) +
+  scale_linetype_manual(values = c(
+    'Benchmark' = 1,
+    'LDRR(RR), LDRR-F(RR)' = 2,
+    'LDRR(RR+L2), LDRR-F(RR+L2)' = 3,
+    'PCLDA' = 5,
+    'PenalizedLDA' = 4,
+    'PAMR' = 5,
+    'RDA' = 6,
+    'MSDA' = 1,
+    'SLDTR' = 2,
+    'FastPOI-C' = 3
+  )) +
+  scale_shape_manual(values = c(
+    'Benchmark' = 1,
+    'LDRR(RR), LDRR-F(RR)' = 2,
+    'LDRR(RR+L2), LDRR-F(RR+L2)' = 3,
+    'PCLDA' = 11,
+    'PenalizedLDA' = 4,
+    'PAMR' = 5,
+    'RDA' = 6,
+    'MSDA' = 7,
+    'SLDTR' = 8,
+    'FastPOI-C' = 10
+  )) 
+white_theme <- theme(
+  panel.background = element_rect(fill="white", color="black"), # white panel background
+  plot.background = element_rect(fill="white", color="white"),  # white plot background
+  panel.grid.major = element_blank(),  # remove major grid lines
+  panel.grid.minor = element_blank(),  # remove minor grid lines
+  legend.background = element_rect(fill="white", color="white") # white legend background
+)
+
+
+
+# Extract the legend
+legend <- get_legend(fig4 + theme(legend.position = 'right'))
+
+# Place the two plots side by side and add the legend on the right
+
+fig_combined <- plot_grid(fig3, fig4, legend , ncol = 3, rel_widths = c(3, 3, 1.5))+ theme(legend.background = element_rect(fill = "white", colour = "white"))
+# Display the combined plot
+fig_combined
+```
+
+```{r}
+ggsave("combined_plots_Leta2.png", fig_combined, device="png", path="../../outputs/plotlr2/", units="in", dpi=300, width = 13, height = 4,  bg = "white")
+ggsave("combined_plots_Leta25.png", fig_combined, device="png", path="../../outputs/plotlr2/", units="in", dpi=300, width = 13, height = 4,  bg = "white")
+```

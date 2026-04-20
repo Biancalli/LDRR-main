@@ -1,0 +1,6 @@
+source('dmSLDA-main/dmSLDA.R')
+source('dmSLDA-main/dmSLDA_extrafunc.R')
+source('SLTDR/SLDTR.R')
+source('LPD-B/LPD_B.R')
+sapply(list.files(pattern="[.]R$", path="SparseEIG-master/", full.names=TRUE), source)
+library(msda)
